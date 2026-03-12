@@ -1,0 +1,44 @@
+# Route svc1.tomasdemo.org -> svc1
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: svc1-route
+spec:
+  parentRefs:
+  - name: eg
+  hostnames:
+  - svc1.tomasdemo.org
+  rules:
+  - backendRefs:
+    - name: svc1
+      port: 80
+---
+# Route svc2.tomasdemo.org -> svc2
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: svc2-route
+spec:
+  parentRefs:
+  - name: eg
+  hostnames:
+  - svc2.tomasdemo.org
+  rules:
+  - backendRefs:
+    - name: svc2
+      port: 80
+---
+# Catch-all for AFD health probes (sends Host: envoy.tomasdemo.org)
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: health-route
+spec:
+  parentRefs:
+  - name: eg
+  hostnames:
+  - envoy.tomasdemo.org
+  rules:
+  - backendRefs:
+    - name: svc1
+      port: 80

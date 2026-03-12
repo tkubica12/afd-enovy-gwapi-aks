@@ -1,0 +1,32 @@
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: letsencrypt
+spec:
+  acme:
+    server: https://acme-v02.api.letsencrypt.org/directory
+    email: admin@tomasdemo.org
+    privateKeySecretRef:
+      name: letsencrypt-key
+    solvers:
+    - dns01:
+        azureDNS:
+          subscriptionID: 673af34d-6b28-41dc-bc7b-f507418045e6
+          resourceGroupName: rg-base
+          hostedZoneName: tomasdemo.org
+          environment: AzurePublicCloud
+          managedIdentity:
+            clientID: b763090b-aff0-4530-802a-8a6a9e9a29ef
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: wildcard-tomasdemo
+  namespace: default
+spec:
+  secretName: wildcard-tomasdemo-tls
+  issuerRef:
+    name: letsencrypt
+    kind: ClusterIssuer
+  dnsNames:
+  - "*.tomasdemo.org"

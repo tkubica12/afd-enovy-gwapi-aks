@@ -6,6 +6,7 @@ metadata:
 spec:
   parentRefs:
   - name: eg
+    sectionName: https
   hostnames:
   - svc1.tomasdemo.org
   rules:
@@ -21,6 +22,7 @@ metadata:
 spec:
   parentRefs:
   - name: eg
+    sectionName: https
   hostnames:
   - svc2.tomasdemo.org
   rules:
@@ -28,7 +30,7 @@ spec:
     - name: svc2
       port: 80
 ---
-# Catch-all for AFD health probes (sends Host: envoy.tomasdemo.org)
+# Catch-all for AFD health probes (sends Host: envoy.tomasonline.net)
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
@@ -36,8 +38,9 @@ metadata:
 spec:
   parentRefs:
   - name: eg
+    sectionName: https
   hostnames:
-  - envoy.tomasdemo.org
+  - envoy.tomasonline.net
   rules:
   - backendRefs:
     - name: svc1

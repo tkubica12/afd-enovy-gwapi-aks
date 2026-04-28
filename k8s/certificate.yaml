@@ -5,7 +5,7 @@ metadata:
 spec:
   acme:
     server: https://acme-v02.api.letsencrypt.org/directory
-    email: admin@tomasdemo.org
+    email: admin@tomasonline.net
     privateKeySecretRef:
       name: letsencrypt-key
     solvers:
@@ -13,20 +13,20 @@ spec:
         azureDNS:
           subscriptionID: 673af34d-6b28-41dc-bc7b-f507418045e6
           resourceGroupName: rg-base
-          hostedZoneName: tomasdemo.org
+          hostedZoneName: tomasonline.net
           environment: AzurePublicCloud
           managedIdentity:
-            clientID: b763090b-aff0-4530-802a-8a6a9e9a29ef
+            clientID: 8106a4ae-7e17-44df-a0ad-b57e004ec3cd
 ---
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
-  name: wildcard-tomasdemo
+  name: envoy-tomasonline
   namespace: default
 spec:
-  secretName: wildcard-tomasdemo-tls
+  secretName: envoy-tomasonline-tls
   issuerRef:
     name: letsencrypt
     kind: ClusterIssuer
   dnsNames:
-  - "*.tomasdemo.org"
+  - envoy.tomasonline.net

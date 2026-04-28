@@ -22,3 +22,8 @@ data "azurerm_dns_zone" "tomasdemo" {
   name                = "tomasdemo.org"
   resource_group_name = "rg-base"
 }
+
+data "azurerm_dns_zone" "tomasonline" {
+  name                = "tomasonline.net"
+  resource_group_name = "rg-base"
+}
